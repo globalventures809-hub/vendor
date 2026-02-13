@@ -1,0 +1,3537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Globex - Global Marketplace</title>
+    <style>
+        /* ============================================
+           GLOBALEX GLOBAL MARKETPLACE
+           Production-Ready Frontend
+           ============================================ */
+        
+        /* CSS Variables for Design System */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --secondary: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1f2937;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --radius-sm: 0.375rem;
+            --radius: 0.5rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        /* Reset and Base Styles */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ============================================
+           1. ANIMATED LOGO STYLES
+           ============================================ */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        .logo-globe {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+            animation: globePulse 2s ease-in-out infinite;
+        }
+
+        .logo-globe::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 140%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%) rotate(-45deg);
+            animation: globeRotate 4s linear infinite;
+        }
+
+        .logo-globe::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 140%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%) rotate(-45deg);
+            animation: globeRotate 4s linear infinite reverse;
+        }
+
+        .logo-ring {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 2px solid var(--secondary);
+            border-radius: 50%;
+            border-top-color: transparent;
+            border-bottom-color: transparent;
+            animation: ringRotate 3s linear infinite;
+        }
+
+        .logo-text {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 50%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+            animation: logoShine 3s infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes globePulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6); }
+        }
+
+        @keyframes globeRotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes ringRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes logoShine {
+            0% { left: -100%; }
+            20% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        /* ============================================
+           2. HEADER & NAVIGATION
+           ============================================ */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-200);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .nav-desktop {
+            display: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--gray-600);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.625rem 2.75rem 0.625rem 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-xl);
+            font-size: 0.9rem;
+            transition: var(--transition);
+            background: var(--gray-50);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .search-stats {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin-top: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            display: none;
+            z-index: 100;
+        }
+
+        .search-stats.visible {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--gray-700);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: var(--white);
+            box-shadow: var(--shadow-xl);
+            padding: 5rem 1.5rem 2rem;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 998;
+        }
+
+        .mobile-nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-nav-link {
+            text-decoration: none;
+            color: var(--gray-800);
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .mobile-nav-link:hover {
+            background: var(--gray-100);
+            color: var(--primary);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1.25rem;
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--gray-700);
+            border: 2px solid var(--gray-200);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--gray-50);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border-radius: 50%;
+        }
+
+        /* ============================================
+           3. HERO SECTION
+           ============================================ */
+        .hero {
+            margin-top: 70px;
+            padding: 4rem 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: heroFloat 20s infinite ease-in-out;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: heroFloat 15s infinite ease-in-out reverse;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-xl);
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        .hero-title span {
+            color: #fbbf24;
+            position: relative;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .hero-stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================
+           4. PRODUCTS SECTION
+           ============================================ */
+        .section {
+            padding: 3rem 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.875rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            color: var(--gray-500);
+            font-size: 1rem;
+        }
+
+        /* Filter Tags */
+        .filter-tags {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .filter-tags::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-tag {
+            white-space: nowrap;
+            padding: 0.5rem 1rem;
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-xl);
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-tag:hover, .filter-tag.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Products Grid - Mobile Optimized */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .products-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        /* Product Card - Compact Mobile Design */
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image-container {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            background: var(--gray-100);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-badges {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-verified {
+            background: var(--success);
+            color: white;
+        }
+
+        .badge-boosted {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .report-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            transition: var(--transition);
+            opacity: 0;
+        }
+
+        .product-card:hover .report-btn {
+            opacity: 1;
+        }
+
+        .report-btn:hover {
+            background: var(--danger);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .product-content {
+            padding: 0.75rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 1.125rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price .currency {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            margin-left: 0.25rem;
+        }
+
+        .product-seller {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .seller-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+
+        .seller-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .seller-name {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .seller-location {
+            font-size: 0.65rem;
+            color: var(--gray-400);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .btn-contact {
+            flex: 1;
+            padding: 0.5rem;
+            border-radius: var(--radius);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            transition: var(--transition);
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background: #128c7e;
+            transform: scale(1.05);
+        }
+
+        .btn-email {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .btn-email:hover {
+            background: var(--gray-200);
+            transform: scale(1.05);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            grid-column: 1 / -1;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .empty-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-700);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-text {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           5. MODALS
+           ============================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            transform: scale(0.9) translateY(20px);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--gray-100);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.25rem;
+            color: var(--gray-500);
+        }
+
+        .modal-close:hover {
+            background: var(--gray-200);
+            color: var(--gray-700);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-hint {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            margin-top: 0.25rem;
+        }
+
+        .form-error {
+            font-size: 0.8rem;
+            color: var(--danger);
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-group.error .form-input,
+        .form-group.error .form-select {
+            border-color: var(--danger);
+        }
+
+        .form-group.error .form-error {
+            display: block;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* OTP Input */
+        .otp-container {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .otp-input {
+            width: 50px;
+            height: 60px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .otp-input:focus {
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed var(--gray-300);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.02);
+        }
+
+        .file-upload.has-image {
+            border-style: solid;
+            border-color: var(--success);
+            padding: 0;
+        }
+
+        .file-upload-input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-preview {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: none;
+        }
+
+        .file-upload.has-image .file-upload-preview {
+            display: block;
+        }
+
+        .file-upload-content {
+            pointer-events: none;
+        }
+
+        .file-upload.has-image .file-upload-content {
+            display: none;
+        }
+
+        .file-upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        .toggle-input {
+            display: none;
+        }
+
+        .toggle-slider {
+            width: 48px;
+            height: 24px;
+            background: var(--gray-300);
+            border-radius: 12px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .toggle-slider::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .toggle-input:checked + .toggle-slider {
+            background: var(--success);
+        }
+
+        .toggle-input:checked + .toggle-slider::after {
+            transform: translateX(24px);
+        }
+
+        /* ============================================
+           6. SELLER DASHBOARD
+           ============================================ */
+        .dashboard {
+            display: none;
+            background: var(--gray-50);
+            min-height: calc(100vh - 70px);
+            margin-top: 70px;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 1.5rem;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 280px 1fr;
+            }
+        }
+
+        .dashboard-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .dashboard-nav-item {
+            padding: 0.875rem 1rem;
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            color: var(--gray-600);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .dashboard-nav-item:hover, .dashboard-nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .dashboard-content {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 1.25rem;
+            border-radius: var(--radius-lg);
+            color: white;
+        }
+
+        .stat-card:nth-child(2) {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .stat-card:nth-child(3) {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .stat-card:nth-child(4) {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        /* Product Table */
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        .data-table th {
+            background: var(--gray-50);
+            padding: 0.875rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--gray-700);
+            border-bottom: 1px solid var(--gray-200);
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 0.875rem;
+            border-bottom: 1px solid var(--gray-100);
+            vertical-align: middle;
+        }
+
+        .data-table tr:hover td {
+            background: var(--gray-50);
+        }
+
+        .table-product-img {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius);
+            object-fit: cover;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-table {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.8rem;
+            border-radius: var(--radius);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-avatar-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .profile-avatar-badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 24px;
+            height: 24px;
+            background: var(--success);
+            border: 3px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .profile-info h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .profile-info p {
+            color: var(--gray-500);
+            font-size: 0.875rem;
+        }
+
+        .verification-badges {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .verify-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.375rem 0.75rem;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-radius: var(--radius-xl);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .verify-badge.pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .premium-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.375rem 0.75rem;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            border-radius: var(--radius-xl);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* ============================================
+           7. REPORT MODAL
+           ============================================ */
+        .report-reasons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .report-reason {
+            padding: 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .report-reason:hover {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.02);
+        }
+
+        .report-reason.selected {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .report-reason-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gray-300);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .report-reason.selected .report-reason-radio {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .report-reason.selected .report-reason-radio::after {
+            content: '✓';
+            color: white;
+            font-size: 0.75rem;
+        }
+
+        /* ============================================
+           8. UTILITIES & RESPONSIVE
+           ============================================ */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-4 {
+            margin-top: 1rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+
+        .w-full {
+            width: 100%;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toast {
+            background: var(--gray-900);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideInRight 0.3s ease;
+            max-width: 350px;
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        .toast.warning {
+            background: var(--warning);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Breakpoints */
+        @media (min-width: 768px) {
+            .nav-desktop {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .section {
+                padding: 4rem 2rem;
+            }
+
+            .product-title {
+                font-size: 1rem;
+            }
+
+            .product-price {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .header, .mobile-nav, .modal-overlay, .toast-container {
+                display: none !important;
+            }
+
+            .hero {
+                margin-top: 0;
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --gray-50: #111827;
+                --gray-100: #1f2937;
+                --gray-200: #374151;
+                --gray-800: #f9fafb;
+                --gray-900: #ffffff;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         HEADER SECTION
+         ============================================ -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <!-- Animated Logo -->
+            <div class="logo-container" onclick="app.navigate('home')">
+                <div class="logo-icon">
+                    <div class="logo-globe"></div>
+                    <div class="logo-ring"></div>
+                </div>
+                <span class="logo-text">Globex</span>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    id="searchInput" 
+                    placeholder="Search products, sellers, countries..."
+                    autocomplete="off"
+                >
+                <button class="search-btn" onclick="app.handleSearch()">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </button>
+                <div class="search-stats" id="searchStats"></div>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="nav-desktop">
+                <a href="#" class="nav-link active" data-page="home">Home</a>
+                <a href="#" class="nav-link" data-page="products">Products</a>
+                <a href="#" class="nav-link" onclick="app.openModal('sell')">Sell</a>
+                <a href="#" class="nav-link" onclick="app.openModal('login')" id="loginNav">Login</a>
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <button class="btn btn-primary btn-sm hidden" id="dashboardBtn" onclick="app.navigate('dashboard')">
+                    Dashboard
+                </button>
+                <button class="mobile-toggle" id="mobileToggle" onclick="app.toggleMobileNav()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay" onclick="app.toggleMobileNav()"></div>
+    <nav class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-links">
+            <a href="#" class="mobile-nav-link" onclick="app.navigate('home'); app.toggleMobileNav()">Home</a>
+            <a href="#" class="mobile-nav-link" onclick="app.navigate('products'); app.toggleMobileNav()">Products</a>
+            <a href="#" class="mobile-nav-link" onclick="app.openModal('sell'); app.toggleMobileNav()">Sell</a>
+            <a href="#" class="mobile-nav-link" onclick="app.openModal('login'); app.toggleMobileNav()" id="mobileLoginNav">Login</a>
+            <a href="#" class="mobile-nav-link hidden" id="mobileDashboardNav" onclick="app.navigate('dashboard'); app.toggleMobileNav()">Dashboard</a>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <section class="hero" id="hero">
+        <div class="hero-container">
+            <div class="hero-badge">
+                <span>🌍</span>
+                <span>Trusted by 50,000+ sellers worldwide</span>
+            </div>
+            <h1 class="hero-title">
+                Global Marketplace for <span>Everyone</span>
+            </h1>
+            <p class="hero-description">
+                Buy and sell products across borders. Connect with verified sellers from 150+ countries. Secure, fast, and global.
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="app.navigate('products')" style="padding: 0.875rem 2rem; font-size: 1rem;">
+                    Explore Products
+                </button>
+                <button class="btn btn-secondary" onclick="app.openModal('sell')" style="padding: 0.875rem 2rem; font-size: 1rem; background: rgba(255,255,255,0.2); color: white; border-color: rgba(255,255,255,0.3);">
+                    Start Selling
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value" id="statProducts">500+</div>
+                    <div class="hero-stat-label">Products</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">150+</div>
+                    <div class="hero-stat-label">Countries</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">50k+</div>
+                    <div class="hero-stat-label">Sellers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PRODUCTS SECTION
+         ============================================ -->
+    <section class="section" id="productsSection">
+        <div class="section-header">
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-subtitle">Discover amazing deals from verified sellers worldwide</p>
+        </div>
+
+        <!-- Filter Tags -->
+        <div class="filter-tags" id="filterTags">
+            <button class="filter-tag active" data-category="all">All</button>
+            <button class="filter-tag" data-category="electronics">Electronics</button>
+            <button class="filter-tag" data-category="vehicles">Vehicles</button>
+            <button class="filter-tag" data-category="fashion">Fashion</button>
+            <button class="filter-tag" data-category="home">Home & Garden</button>
+            <button class="filter-tag" data-category="sports">Sports</button>
+            <button class="filter-tag" data-category="phones">Phones</button>
+            <button class="filter-tag" data-category="computers">Computers</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+            <!-- Products injected by JavaScript -->
+        </div>
+    </section>
+
+    <!-- ============================================
+         SELLER DASHBOARD
+         ============================================ -->
+    <section class="dashboard" id="dashboard">
+        <div class="dashboard-header">
+            <div class="dashboard-container" style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 style="font-size: 1.5rem; font-weight: 700;">Seller Dashboard</h1>
+                    <p style="color: var(--gray-500); font-size: 0.9rem;">Manage your products and profile</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="app.logout()">Logout</button>
+            </div>
+        </div>
+        
+        <div class="dashboard-container">
+            <div class="dashboard-grid">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                    <button class="dashboard-nav-item active" onclick="app.switchDashboardTab('overview')">
+                        <span>📊</span> Overview
+                    </button>
+                    <button class="dashboard-nav-item" onclick="app.switchDashboardTab('products')">
+                        <span>📦</span> My Products
+                    </button>
+                    <button class="dashboard-nav-item" onclick="app.switchDashboardTab('profile')">
+                        <span>👤</span> Profile
+                    </button>
+                    <button class="dashboard-nav-item" onclick="app.switchDashboardTab('messages')">
+                        <span>💬</span> Messages
+                    </button>
+                    <button class="dashboard-nav-item" onclick="app.switchDashboardTab('analytics')">
+                        <span>📈</span> Analytics
+                    </button>
+                    <button class="dashboard-nav-item" onclick="app.switchDashboardTab('settings')">
+                        <span>⚙️</span> Settings
+                    </button>
+                </aside>
+
+                <!-- Content -->
+                <div class="dashboard-content" id="dashboardContent">
+                    <!-- Dynamic content injected here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         MODALS
+         ============================================ -->
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Welcome Back</h3>
+                <button class="modal-close" onclick="app.closeModal('login')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm" onsubmit="app.handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" name="email" required placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" name="password" required placeholder="••••••••">
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <label class="toggle-switch">
+                            <input type="checkbox" class="toggle-input">
+                            <span class="toggle-slider"></span>
+                            <span style="font-size: 0.875rem; color: var(--gray-600);">Remember me</span>
+                        </label>
+                        <a href="#" onclick="app.showForgotPassword()" style="font-size: 0.875rem; color: var(--primary); text-decoration: none;">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full">Sign In</button>
+                </form>
+                <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--gray-600);">
+                    Don't have an account? <a href="#" onclick="app.switchModal('login', 'register')" style="color: var(--primary); font-weight: 600;">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal-overlay" id="forgotModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Reset Password</h3>
+                <button class="modal-close" onclick="app.closeModal('forgot')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 1.5rem; color: var(--gray-600);">Enter your email and we'll send you a verification code.</p>
+                <form id="forgotForm" onsubmit="app.handleForgotPassword(event)">
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" name="email" required placeholder="you@example.com">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full">Send Verification Code</button>
+                </form>
+                <div id="otpSection" style="display: none; margin-top: 1.5rem;">
+                    <p style="text-align: center; margin-bottom: 1rem; font-size: 0.9rem; color: var(--gray-600);">Enter the 6-digit code sent to your email</p>
+                    <div class="otp-container">
+                        <input type="text" class="otp-input" maxlength="1" data-index="0">
+                        <input type="text" class="otp-input" maxlength="1" data-index="1">
+                        <input type="text" class="otp-input" maxlength="1" data-index="2">
+                        <input type="text" class="otp-input" maxlength="1" data-index="3">
+                        <input type="text" class="otp-input" maxlength="1" data-index="4">
+                        <input type="text" class="otp-input" maxlength="1" data-index="5">
+                    </div>
+                    <div class="form-group" style="margin-top: 1rem;">
+                        <label class="form-label">New Password *</label>
+                        <input type="password" class="form-input" id="newPassword" required placeholder="••••••••" minlength="6">
+                        <p class="form-hint">Minimum 6 characters</p>
+                    </div>
+                    <button class="btn btn-success w-full" onclick="app.verifyOTP()">Reset Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Create Account</h3>
+                <button class="modal-close" onclick="app.closeModal('register')">&times;</button>
+            </div>
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                <form id="registerForm" onsubmit="app.handleRegister(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-input" name="fullName" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" class="form-input" name="email" required placeholder="you@example.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-input" name="phone" required placeholder="+1234567890">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Country *</label>
+                            <select class="form-select" name="country" required id="countrySelect">
+                                <option value="">Select Country</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">City / State / Region *</label>
+                            <input type="text" class="form-input" name="city" required placeholder="New York">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Exact Location</label>
+                            <input type="text" class="form-input" name="location" placeholder="Street address">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Password *</label>
+                            <input type="password" class="form-input" name="password" required placeholder="••••••••" minlength="8">
+                            <p class="form-hint">Minimum 8 characters</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Confirm Password *</label>
+                            <input type="password" class="form-input" name="confirmPassword" required placeholder="••••••••">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="toggle-switch">
+                            <input type="checkbox" required>
+                            <span class="toggle-slider"></span>
+                            <span style="font-size: 0.875rem; color: var(--gray-600);">I agree to the Terms of Service and Privacy Policy</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full">Create Account</button>
+                </form>
+                <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--gray-600);">
+                    Already have an account? <a href="#" onclick="app.switchModal('register', 'login')" style="color: var(--primary); font-weight: 600;">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sell/Add Product Modal -->
+    <div class="modal-overlay" id="sellModal">
+        <div class="modal" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="sellModalTitle">Add New Product</h3>
+                <button class="modal-close" onclick="app.closeModal('sell')">&times;</button>
+            </div>
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                <form id="productForm" onsubmit="app.handleProductSubmit(event)">
+                    <input type="hidden" name="productId" id="productId">
+                    
+                    <div class="form-group">
+                        <label class="form-label">Product Images</label>
+                        <div class="file-upload" id="imageUpload" onclick="document.getElementById('productImage').click()">
+                            <input type="file" class="file-upload-input" id="productImage" accept="image/*" multiple onchange="app.handleImagePreview(this)">
+                            <div class="file-upload-content">
+                                <div class="file-upload-icon">📷</div>
+                                <p style="font-weight: 600; color: var(--gray-700);">Click to upload images</p>
+                                <p style="font-size: 0.875rem; color: var(--gray-500);">or drag and drop</p>
+                            </div>
+                            <img class="file-upload-preview" id="imagePreview" alt="Preview">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Product Title *</label>
+                        <input type="text" class="form-input" name="title" required placeholder="e.g., iPhone 14 Pro Max 256GB">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Price *</label>
+                            <input type="number" class="form-input" name="price" required placeholder="0.00" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Currency *</label>
+                            <select class="form-select" name="currency" required>
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="GBP">GBP (£)</option>
+                                <option value="KES">KES (KSh)</option>
+                                <option value="NGN">NGN (₦)</option>
+                                <option value="ZAR">ZAR (R)</option>
+                                <option value="INR">INR (₹)</option>
+                                <option value="JPY">JPY (¥)</option>
+                                <option value="CNY">CNY (¥)</option>
+                                <option value="AUD">AUD ($)</option>
+                                <option value="CAD">CAD ($)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Category *</label>
+                            <select class="form-select" name="category" required>
+                                <option value="">Select Category</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="vehicles">Vehicles</option>
+                                <option value="fashion">Fashion</option>
+                                <option value="home">Home & Garden</option>
+                                <option value="sports">Sports</option>
+                                <option value="phones">Phones</option>
+                                <option value="computers">Computers</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Condition</label>
+                            <select class="form-select" name="condition">
+                                <option value="new">New</option>
+                                <option value="used">Used - Like New</option>
+                                <option value="good">Used - Good</option>
+                                <option value="fair">Used - Fair</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-textarea" name="description" rows="3" placeholder="Describe your product..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="toggle-switch">
+                            <input type="checkbox" name="boost">
+                            <span class="toggle-slider"></span>
+                            <span style="font-size: 0.875rem; color: var(--gray-600);">
+                                Boost this product (Premium Feature)
+                                <span style="display: block; font-size: 0.75rem; color: var(--gray-400);">Get 10x more visibility</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full" id="submitProductBtn">Add Product</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Edit Modal -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Profile</h3>
+                <button class="modal-close" onclick="app.closeModal('profile')">&times;</button>
+            </div>
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                <form id="profileForm" onsubmit="app.handleProfileUpdate(event)">
+                    <div style="text-align: center; margin-bottom: 1.5rem;">
+                        <div class="profile-avatar-large" style="margin: 0 auto; cursor: pointer;" onclick="document.getElementById('profileImage').click()">
+                            <span id="profileAvatarText">JD</span>
+                            <input type="file" id="profileImage" accept="image/*" style="display: none;" onchange="app.handleProfileImagePreview(this)">
+                        </div>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); margin-top: 0.5rem;">Tap to change photo</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" name="fullName" id="editFullName" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Country</label>
+                            <select class="form-select" name="country" id="editCountry">
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">City / State</label>
+                            <input type="text" class="form-input" name="city" id="editCity">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Exact Location</label>
+                        <input type="text" class="form-input" name="location" id="editLocation">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">WhatsApp Number</label>
+                        <input type="tel" class="form-input" name="whatsapp" id="editWhatsapp" placeholder="+1234567890">
+                        <p class="form-hint">This will be shown to buyers for direct contact</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" name="email" id="editEmail" readonly style="background: var(--gray-100);">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Website URL</label>
+                        <input type="url" class="form-input" name="website" id="editWebsite" placeholder="https://yourwebsite.com">
+                        <span class="premium-badge" style="margin-top: 0.5rem;">Premium Feature Required</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appeal Modal -->
+    <div class="modal-overlay" id="appealModal">
+        <div class="modal" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Submit Appeal</h3>
+                <button class="modal-close" onclick="app.closeModal('appeal')">&times;</button>
+            </div>
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                <div class="alert" style="background: #fee2e2; border-left: 4px solid #ef4444; padding: 15px; margin-bottom: 1rem; border-radius: 4px;">
+                    <strong>⚠️ Your account has been suspended</strong>
+                    <p id="suspensionReason" style="margin: 10px 0 0 0; color: #991b1b;"></p>
+                </div>
+                <form id="appealForm" onsubmit="app.handleAppealSubmit(event)">
+                    <div class="form-group">
+                        <label class="form-label">Appeal Statement *</label>
+                        <textarea class="form-textarea" name="appealText" required rows="6" placeholder="Please explain why you believe this suspension is incorrect. Provide any relevant details or evidence..."></textarea>
+                        <p class="form-hint">Minimum 50 characters. Be as detailed as possible.</p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Evidence URLs (Optional)</label>
+                        <input type="text" class="form-input" name="evidenceUrls" placeholder="Comma-separated URLs (e.g., https://example.com/evidence1, https://example.com/evidence2)">
+                        <p class="form-hint">Links to screenshots, documents, or other evidence supporting your appeal</p>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full">Submit Appeal</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div class="modal-overlay" id="reportModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Report Seller</h3>
+                <button class="modal-close" onclick="app.closeModal('report')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 1rem; color: var(--gray-600);">Help us keep our marketplace safe. Why are you reporting this seller?</p>
+                
+                <div class="report-reasons">
+                    <div class="report-reason" onclick="app.selectReportReason(this, 'scam')">
+                        <div class="report-reason-radio"></div>
+                        <div>
+                            <div style="font-weight: 600; color: var(--gray-800);">Fraud or Scam</div>
+                            <div style="font-size: 0.875rem; color: var(--gray-500);">Seller is trying to deceive or steal money</div>
+                        </div>
+                    </div>
+                    <div class="report-reason" onclick="app.selectReportReason(this, 'fake')">
+                        <div class="report-reason-radio"></div>
+                        <div>
+                            <div style="font-weight: 600; color: var(--gray-800);">Fake Product</div>
+                            <div style="font-size: 0.875rem; color: var(--gray-500);">Item is counterfeit or not as described</div>
+                        </div>
+                    </div>
+                    <div class="report-reason" onclick="app.selectReportReason(this, 'spam')">
+                        <div class="report-reason-radio"></div>
+                        <div>
+                            <div style="font-weight: 600; color: var(--gray-800);">Spam or Misleading</div>
+                            <div style="font-size: 0.875rem; color: var(--gray-500);">Irrelevant or repetitive content</div>
+                        </div>
+                    </div>
+                    <div class="report-reason" onclick="app.selectReportReason(this, 'offensive')">
+                        <div class="report-reason-radio"></div>
+                        <div>
+                            <div style="font-weight: 600; color: var(--gray-800);">Offensive Content</div>
+                            <div style="font-size: 0.875rem; color: var(--gray-500);">Inappropriate images or language</div>
+                        </div>
+                    </div>
+                    <div class="report-reason" onclick="app.selectReportReason(this, 'other')">
+                        <div class="report-reason-radio"></div>
+                        <div>
+                            <div style="font-weight: 600; color: var(--gray-800);">Other</div>
+                            <div style="font-size: 0.875rem; color: var(--gray-500);">Something else</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label class="form-label">Additional Details (Optional)</label>
+                    <textarea class="form-textarea" id="reportDetails" rows="3" placeholder="Please provide more information..."></textarea>
+                </div>
+
+                <button class="btn btn-danger w-full" onclick="app.submitReport()" id="submitReportBtn" disabled>
+                    Submit Report
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script>
+        /**
+         * GLOBEX GLOBAL MARKETPLACE
+         * Production-Ready Frontend Application
+         */
+
+        // API Configuration - Auto-detect based on environment
+        const getApiBaseUrl = () => {
+            const hostname = window.location.hostname;
+            const protocol = window.location.protocol;
+            const port = window.location.port;
+            
+            // Development (localhost)
+            if (hostname === 'localhost' || hostname === '127.0.0.1') {
+                return 'http://localhost:5000/api';
+            }
+            
+            // Production - use same origin or configure backend URL
+            // If backend is on same domain, use relative path
+            // Otherwise, set BACKEND_URL in your deployment
+            const backendUrl = window.BACKEND_URL || `${protocol}//${hostname}${port ? ':' + port : ''}`;
+            return `${backendUrl}/api`;
+        };
+        
+        const getSocketUrl = () => {
+            const hostname = window.location.hostname;
+            const protocol = window.location.protocol;
+            const port = window.location.port;
+            
+            // Development
+            if (hostname === 'localhost' || hostname === '127.0.0.1') {
+                return 'http://localhost:5000';
+            }
+            
+            // Production
+            const backendUrl = window.BACKEND_URL || `${protocol}//${hostname}${port ? ':' + port : ''}`;
+            return backendUrl;
+        };
+        
+        const API_BASE_URL = getApiBaseUrl();
+        const SOCKET_URL = getSocketUrl();
+        let socket = null;
+
+        // API Utility Functions
+        const api = {
+            async request(endpoint, options = {}) {
+                const token = localStorage.getItem('token');
+                const headers = {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                };
+
+                if (token) {
+                    headers['Authorization'] = `Bearer ${token}`;
+                }
+
+                try {
+                    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+                        ...options,
+                        headers
+                    });
+
+                    // Handle non-JSON responses
+                    const contentType = response.headers.get('content-type');
+                    let data;
+                    if (contentType && contentType.includes('application/json')) {
+                        data = await response.json();
+                    } else {
+                        const text = await response.text();
+                        throw new Error(text || 'Request failed');
+                    }
+
+                    if (!response.ok) {
+                        // Handle 401 (unauthorized) - clear token and redirect to login
+                        if (response.status === 401) {
+                            localStorage.removeItem('token');
+                            app.state.currentUser = null;
+                            app.updateAuthUI();
+                            throw new Error('Session expired. Please login again.');
+                        }
+                        throw new Error(data.error || data.message || 'Request failed');
+                    }
+
+                    return data;
+                } catch (error) {
+                    console.error('API Error:', error);
+                    // Don't throw network errors, return a user-friendly message
+                    if (error.name === 'TypeError' && error.message.includes('fetch')) {
+                        throw new Error('Network error. Please check your connection.');
+                    }
+                    throw error;
+                }
+            },
+
+            async get(endpoint) {
+                return this.request(endpoint, { method: 'GET' });
+            },
+
+            async post(endpoint, data) {
+                return this.request(endpoint, {
+                    method: 'POST',
+                    body: JSON.stringify(data)
+                });
+            },
+
+            async put(endpoint, data) {
+                return this.request(endpoint, {
+                    method: 'PUT',
+                    body: JSON.stringify(data)
+                });
+            },
+
+            async delete(endpoint) {
+                return this.request(endpoint, { method: 'DELETE' });
+            },
+
+            async upload(endpoint, formData) {
+                const token = localStorage.getItem('token');
+                const headers = {};
+                if (token) {
+                    headers['Authorization'] = `Bearer ${token}`;
+                }
+
+                const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+                    method: 'POST',
+                    headers,
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.error || 'Upload failed');
+                }
+                return data;
+            }
+        };
+
+        const app = {
+            // State Management
+            state: {
+                currentUser: null,
+                products: [],
+                filteredProducts: [],
+                currentCategory: 'all',
+                searchQuery: '',
+                reportTarget: null,
+                selectedReportReason: null,
+                dashboardTab: 'overview',
+                editingProduct: null
+            },
+
+            // Configuration
+            config: {
+                sellerEmail: 'collinsrono359@gmail.com',
+                sellerWhatsApp: '254718397891',
+                sellerName: 'Collins Rono',
+                itemsPerPage: 20,
+                apiBaseUrl: API_BASE_URL
+            },
+
+            // Countries List (ISO 3166-1)
+            countries: [
+                "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", "Austria",
+                "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan",
+                "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cabo Verde", "Cambodia",
+                "Cameroon", "Canada", "Central African Republic", "Chad", "Chile", "China", "Colombia", "Comoros", "Congo", "Costa Rica",
+                "Croatia", "Cuba", "Cyprus", "Czech Republic", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "Ecuador", "Egypt",
+                "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia", "Fiji", "Finland", "France", "Gabon",
+                "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana",
+                "Haiti", "Honduras", "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel",
+                "Italy", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Korea, North", "Korea, South", "Kosovo",
+                "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania",
+                "Luxembourg", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Mauritania", "Mauritius",
+                "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar", "Namibia",
+                "Nauru", "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", "North Macedonia", "Norway", "Oman",
+                "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland", "Portugal",
+                "Qatar", "Romania", "Russia", "Rwanda", "Saint Kitts and Nevis", "Saint Lucia", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe",
+                "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "Solomon Islands", "Somalia",
+                "South Africa", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Sweden", "Switzerland", "Syria", "Taiwan",
+                "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan",
+                "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "Uruguay", "Uzbekistan", "Vanuatu", "Vatican City",
+                "Venezuela", "Vietnam", "Yemen", "Zambia", "Zimbabwe"
+            ],
+
+            // Mock data removed - using real API data only
+
+            // Initialize Application
+            async init() {
+                this.populateCountries();
+                this.setupEventListeners();
+                this.checkAuthState();
+                await this.loadProducts();
+                this.setupWebSocket();
+                
+                console.log('🌍 Globex Marketplace initialized');
+            },
+
+            // Setup WebSocket connection
+            setupWebSocket() {
+                try {
+                    socket = io(SOCKET_URL, {
+                        reconnection: true,
+                        reconnectionDelay: 1000,
+                        reconnectionAttempts: 5
+                    });
+                } catch (error) {
+                    console.error('WebSocket connection error:', error);
+                }
+                
+                socket.on('connect', () => {
+                    console.log('Connected to server');
+                    if (this.state.currentUser) {
+                        socket.emit('join-room', this.state.currentUser.id);
+                    }
+                });
+
+                socket.on('new-product', (data) => {
+                    this.showToast('New product available!', 'info');
+                    this.loadProducts();
+                });
+
+                socket.on('product-updated', (data) => {
+                    this.loadProducts();
+                });
+
+                socket.on('product-deleted', (data) => {
+                    this.loadProducts();
+                });
+
+                socket.on('profile-updated', (data) => {
+                    if (data.userId === this.state.currentUser?.id) {
+                        this.loadUserProfile();
+                    }
+                });
+
+                socket.on('payment-status', (data) => {
+                    this.showToast(`Payment ${data.status}`, data.status === 'completed' ? 'success' : 'error');
+                    if (data.status === 'completed') {
+                        // Refresh orders if on dashboard
+                        if (this.state.dashboardTab === 'orders') {
+                            this.renderDashboard();
+                        }
+                    }
+                });
+
+                socket.on('account-suspended', (data) => {
+                    this.showToast('Your account has been suspended', 'error');
+                    this.state.currentUser = {
+                        ...this.state.currentUser,
+                        suspended: true,
+                        suspensionReason: data.reason,
+                        appealUntil: data.appealUntil
+                    };
+                    this.updateAuthUI();
+                    // Show appeal modal
+                    this.openAppealModal();
+                });
+
+                socket.on('account-unsuspended', (data) => {
+                    this.showToast('Your account has been reinstated', 'success');
+                    this.state.currentUser = {
+                        ...this.state.currentUser,
+                        suspended: false
+                    };
+                    this.updateAuthUI();
+                });
+
+                socket.on('new-appeal', (data) => {
+                    // Admin notification
+                    if (this.state.currentUser?.email === 'collinsrono359@gmail.com') {
+                        this.showToast('New appeal submitted', 'info');
+                    }
+                });
+            },
+
+            // Appeal functionality
+            openAppealModal() {
+                const user = this.state.currentUser;
+                if (user && user.suspended) {
+                    document.getElementById('suspensionReason').textContent = user.suspensionReason || 'No reason provided';
+                    this.openModal('appeal');
+                }
+            },
+
+            checkSuspensionStatus() {
+                const user = this.state.currentUser;
+                if (user && user.suspended) {
+                    const appealUntil = user.appealUntil ? new Date(user.appealUntil) : null;
+                    const canAppeal = !appealUntil || appealUntil > new Date();
+                    
+                    if (canAppeal) {
+                        setTimeout(() => {
+                            this.showToast('Your account is suspended. Click here to appeal.', 'error');
+                            this.openAppealModal();
+                        }, 1000);
+                    }
+                }
+            },
+
+            async handleAppealSubmit(e) {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                const evidenceUrls = formData.get('evidenceUrls') 
+                    ? formData.get('evidenceUrls').split(',').map(url => url.trim()).filter(url => url)
+                    : [];
+
+                try {
+                    const response = await api.post('/appeals/submit', {
+                        appealText: formData.get('appealText'),
+                        evidenceUrls
+                    });
+
+                    this.showToast('Appeal submitted successfully. We will review it within 2-3 business days.', 'success');
+                    this.closeModal('appeal');
+                    e.target.reset();
+                } catch (error) {
+                    this.showToast(error.message || 'Failed to submit appeal', 'error');
+                }
+            },
+
+            // Load products from API
+            async loadProducts(category = 'all', search = '') {
+                try {
+                    const params = new URLSearchParams();
+                    if (category && category !== 'all') params.append('category', category);
+                    if (search) params.append('search', search);
+                    
+                    const response = await api.get(`/products?${params.toString()}`);
+                    if (response.products && Array.isArray(response.products)) {
+                        this.state.products = response.products.map(p => ({
+                            id: p.id,
+                            title: p.title,
+                            description: p.description,
+                            price: p.price,
+                            currency: p.currency,
+                            category: p.category,
+                            condition: p.condition,
+                            image: p.images && p.images.length > 0 ? p.images[0] : 'https://via.placeholder.com/300',
+                            images: p.images || [],
+                            boosted: p.boosted,
+                            views: p.views,
+                            seller: {
+                                name: p.seller?.name || 'Unknown',
+                                email: p.seller?.email || '',
+                                whatsapp: p.seller?.whatsapp || '',
+                                country: p.seller?.country || '',
+                                city: p.seller?.city || '',
+                                verified: p.seller?.verified || false,
+                                boosted: p.seller?.boosted || false,
+                                avatar: p.seller?.name ? p.seller.name.split(' ').map(n => n[0]).join('') : 'U'
+                            }
+                        }));
+                        this.state.filteredProducts = [...this.state.products];
+                        this.renderProducts();
+                    } else {
+                        throw new Error('Invalid response format');
+                    }
+                } catch (error) {
+                    console.error('Failed to load products:', error);
+                    this.showToast('Failed to load products. Please try again later.', 'error');
+                    this.state.products = [];
+                    this.state.filteredProducts = [];
+                    this.renderProducts();
+                }
+            },
+
+            // Load user profile
+            async loadUserProfile() {
+                try {
+                    const user = await api.get('/auth/me');
+                    this.state.currentUser = {
+                        id: user.id,
+                        email: user.email,
+                        fullName: user.fullName,
+                        country: user.country,
+                        city: user.city,
+                        location: user.location,
+                        whatsapp: user.whatsapp,
+                        website: user.website,
+                        verified: user.verified,
+                        boostActive: user.boostActive,
+                        suspended: user.suspended || false,
+                        suspensionReason: user.suspensionReason || null,
+                        appealUntil: user.appealUntil || null
+                    };
+                    
+                    // Show suspension notice if suspended
+                    if (user.suspended) {
+                        this.checkSuspensionStatus();
+                    }
+                    this.updateAuthUI();
+                } catch (error) {
+                    console.error('Failed to load profile:', error);
+                }
+            },
+
+            // Populate Country Selects
+            populateCountries() {
+                const selects = ['countrySelect', 'editCountry'];
+                selects.forEach(selectId => {
+                    const select = document.getElementById(selectId);
+                    if (select) {
+                        this.countries.forEach(country => {
+                            const option = document.createElement('option');
+                            option.value = country;
+                            option.textContent = country;
+                            select.appendChild(option);
+                        });
+                    }
+                });
+            },
+
+            // Event Listeners Setup
+            setupEventListeners() {
+                // Search with debounce
+                const searchInput = document.getElementById('searchInput');
+                let searchTimeout;
+                searchInput.addEventListener('input', (e) => {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(() => {
+                        this.handleSearch(e.target.value);
+                    }, 300);
+                });
+
+                // Category filters
+                document.querySelectorAll('.filter-tag').forEach(tag => {
+                    tag.addEventListener('click', (e) => {
+                        document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+                        e.target.classList.add('active');
+                        this.filterByCategory(e.target.dataset.category);
+                    });
+                });
+
+                // Header scroll effect
+                window.addEventListener('scroll', () => {
+                    const header = document.getElementById('header');
+                    if (window.scrollY > 50) {
+                        header.classList.add('scrolled');
+                    } else {
+                        header.classList.remove('scrolled');
+                    }
+                });
+
+                // OTP auto-focus
+                document.querySelectorAll('.otp-input').forEach((input, index) => {
+                    input.addEventListener('input', (e) => {
+                        if (e.target.value.length === 1 && index < 5) {
+                            document.querySelectorAll('.otp-input')[index + 1].focus();
+                        }
+                    });
+                    input.addEventListener('keydown', (e) => {
+                        if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                            document.querySelectorAll('.otp-input')[index - 1].focus();
+                        }
+                    });
+                });
+
+                // Close modals on escape
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        this.closeAllModals();
+                    }
+                });
+
+                // Close modal on overlay click
+                document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                    overlay.addEventListener('click', (e) => {
+                        if (e.target === overlay) {
+                            this.closeAllModals();
+                        }
+                    });
+                });
+            },
+
+            // Navigation
+            navigate(page) {
+                // Hide all sections
+                document.getElementById('hero').style.display = 'none';
+                document.getElementById('productsSection').style.display = 'none';
+                document.getElementById('dashboard').classList.remove('active');
+                
+                // Show requested section
+                switch(page) {
+                    case 'home':
+                        document.getElementById('hero').style.display = 'block';
+                        document.getElementById('productsSection').style.display = 'block';
+                        window.scrollTo(0, 0);
+                        break;
+                    case 'products':
+                        document.getElementById('productsSection').style.display = 'block';
+                        document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+                        break;
+                    case 'dashboard':
+                        if (this.state.currentUser) {
+                            document.getElementById('dashboard').classList.add('active');
+                            this.renderDashboard();
+                        } else {
+                            this.openModal('login');
+                            this.showToast('Please login to access dashboard', 'warning');
+                        }
+                        break;
+                }
+
+                // Update nav active states
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.page === page) {
+                        link.classList.add('active');
+                    }
+                });
+            },
+
+            // Mobile Navigation Toggle
+            toggleMobileNav() {
+                const nav = document.getElementById('mobileNav');
+                const overlay = document.getElementById('mobileNavOverlay');
+                const toggle = document.getElementById('mobileToggle');
+                
+                nav.classList.toggle('active');
+                overlay.classList.toggle('active');
+                toggle.classList.toggle('active');
+            },
+
+            // Modal Management
+            openModal(type) {
+                if (type === 'sell' && !this.state.currentUser) {
+                    this.openModal('login');
+                    this.showToast('Please login to sell products', 'warning');
+                    return;
+                }
+                
+                const modal = document.getElementById(`${type}Modal`);
+                if (modal) {
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    
+                    if (type === 'sell') {
+                        this.resetProductForm();
+                    }
+                }
+            },
+
+            closeModal(type) {
+                const modal = document.getElementById(`${type}Modal`);
+                if (modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            },
+
+            closeAllModals() {
+                document.querySelectorAll('.modal-overlay').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = '';
+            },
+
+            switchModal(from, to) {
+                this.closeModal(from);
+                setTimeout(() => this.openModal(to), 300);
+            },
+
+            // Search Functionality
+            async handleSearch(query = '') {
+                this.state.searchQuery = query.toLowerCase();
+                const stats = document.getElementById('searchStats');
+                
+                await this.loadProducts(this.state.currentCategory, query);
+                
+                if (query) {
+                    stats.textContent = `${this.state.filteredProducts.length} matches found`;
+                    stats.classList.add('visible');
+                    setTimeout(() => stats.classList.remove('visible'), 3000);
+                } else {
+                    stats.classList.remove('visible');
+                }
+            },
+
+            async filterByCategory(category) {
+                this.state.currentCategory = category;
+                await this.loadProducts(category, this.state.searchQuery);
+            },
+
+            // Product Rendering
+            renderProducts() {
+                const grid = document.getElementById('productsGrid');
+                const products = this.state.filteredProducts.slice(0, this.config.itemsPerPage);
+                
+                if (products.length === 0) {
+                    grid.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">🔍</div>
+                            <h3 class="empty-title">No products found</h3>
+                            <p class="empty-text">Try adjusting your search or filters</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = products.map(product => this.createProductCard(product)).join('');
+                
+                // Update stats
+                document.getElementById('statProducts').textContent = this.state.filteredProducts.length + '+';
+            },
+
+            createProductCard(product) {
+                const verifiedBadge = product.seller.verified ? 
+                    `<span class="badge badge-verified">✓ Verified</span>` : '';
+                const boostedBadge = product.seller.boosted ? 
+                    `<span class="badge badge-boosted">⚡ Boosted</span>` : '';
+                
+                const currencySymbols = {
+                    'USD': '$', 'EUR': '€', 'GBP': '£', 'KES': 'KSh', 
+                    'NGN': '₦', 'ZAR': 'R', 'INR': '₹', 'JPY': '¥',
+                    'CNY': '¥', 'AUD': '$', 'CAD': '$'
+                };
+                
+                const symbol = currencySymbols[product.currency] || product.currency;
+                
+                return `
+                    <article class="product-card" data-id="${product.id}">
+                        <div class="product-image-container">
+                            <img src="${product.image}" alt="${product.title}" class="product-image" loading="lazy">
+                            <div class="product-badges">
+                                ${verifiedBadge}
+                                ${boostedBadge}
+                            </div>
+                            <button class="report-btn" onclick="app.openReportModal(${product.id})" title="Report seller">
+                                🚩
+                            </button>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">${product.title}</h3>
+                            <div class="product-price">
+                                ${symbol}${product.price}
+                                <span class="currency">${product.currency}</span>
+                            </div>
+                            <div class="product-seller">
+                                <div class="seller-avatar">${product.seller.avatar}</div>
+                                <div class="seller-info">
+                                    <div class="seller-name">${product.seller.name}</div>
+                                    <div class="seller-location">
+                                        📍 ${product.seller.city}, ${product.seller.country}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/${product.seller.whatsapp}?text=Hi, I'm interested in your ${encodeURIComponent(product.title)} on Globex" 
+                                   class="btn-contact btn-whatsapp" target="_blank">
+                                    <span>💬</span> WhatsApp
+                                </a>
+                                <a href="mailto:${product.seller.email}?subject=Inquiry about ${encodeURIComponent(product.title)}" 
+                                   class="btn-contact btn-email">
+                                    <span>✉️</span> Email
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            },
+
+            // Report Functionality
+            openReportModal(productId) {
+                this.state.reportTarget = productId;
+                this.openModal('report');
+            },
+
+            selectReportReason(element, reason) {
+                document.querySelectorAll('.report-reason').forEach(el => el.classList.remove('selected'));
+                element.classList.add('selected');
+                this.state.selectedReportReason = reason;
+                document.getElementById('submitReportBtn').disabled = false;
+            },
+
+            async submitReport() {
+                if (!this.state.selectedReportReason) return;
+                
+                const details = document.getElementById('reportDetails').value;
+                
+                try {
+                    await api.post('/reports', {
+                        productId: this.state.reportTarget,
+                        reason: this.state.selectedReportReason,
+                        details: details
+                    });
+                    
+                    this.showToast('Report submitted successfully. We will review it shortly.', 'success');
+                    this.closeModal('report');
+                    
+                    // Reset
+                    this.state.selectedReportReason = null;
+                    this.state.reportTarget = null;
+                    document.querySelectorAll('.report-reason').forEach(el => el.classList.remove('selected'));
+                    document.getElementById('reportDetails').value = '';
+                    document.getElementById('submitReportBtn').disabled = true;
+                } catch (error) {
+                    this.showToast(error.message || 'Failed to submit report', 'error');
+                }
+            },
+
+            // Authentication Handlers
+            async handleLogin(e) {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                
+                try {
+                    const response = await api.post('/auth/login', {
+                        email: formData.get('email'),
+                        password: formData.get('password')
+                    });
+
+                    localStorage.setItem('token', response.token);
+                    this.state.currentUser = response.user;
+                    
+                    if (socket) {
+                        socket.emit('join-room', response.user.id);
+                    }
+                    
+                    this.closeModal('login');
+                    this.updateAuthUI();
+                    this.showToast('Welcome back!', 'success');
+                    e.target.reset();
+                } catch (error) {
+                    this.showToast(error.message || 'Login failed', 'error');
+                }
+            },
+
+            async handleRegister(e) {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                
+                if (formData.get('password') !== formData.get('confirmPassword')) {
+                    this.showToast('Passwords do not match', 'error');
+                    return;
+                }
+                
+                try {
+                    const response = await api.post('/auth/register', {
+                        fullName: formData.get('fullName'),
+                        email: formData.get('email'),
+                        password: formData.get('password'),
+                        phone: formData.get('phone'),
+                        country: formData.get('country'),
+                        city: formData.get('city'),
+                        location: formData.get('location')
+                    });
+
+                    localStorage.setItem('token', response.token);
+                    this.state.currentUser = response.user;
+                    
+                    if (socket) {
+                        socket.emit('join-room', response.user.id);
+                    }
+                    
+                    this.closeModal('register');
+                    this.updateAuthUI();
+                    this.showToast('Account created successfully!', 'success');
+                    e.target.reset();
+                } catch (error) {
+                    this.showToast(error.message || 'Registration failed', 'error');
+                }
+            },
+
+            showForgotPassword() {
+                this.closeModal('login');
+                this.openModal('forgot');
+            },
+
+            async handleForgotPassword(e) {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                
+                try {
+                    await api.post('/auth/forgot-password', {
+                        email: formData.get('email')
+                    });
+                    
+                    document.getElementById('otpSection').style.display = 'block';
+                    this.showToast('Verification code sent to your email', 'success');
+                } catch (error) {
+                    this.showToast(error.message || 'Failed to send code', 'error');
+                }
+            },
+
+            async verifyOTP() {
+                const email = document.querySelector('[name="email"]').value;
+                const otp = Array.from(document.querySelectorAll('.otp-input')).map(i => i.value).join('');
+                const newPassword = document.getElementById('newPassword').value;
+                
+                if (otp.length !== 6) {
+                    this.showToast('Please enter complete code', 'error');
+                    return;
+                }
+
+                if (!newPassword || newPassword.length < 6) {
+                    this.showToast('Password must be at least 6 characters', 'error');
+                    return;
+                }
+                
+                try {
+                    await api.post('/auth/reset-password', {
+                        email,
+                        code: otp,
+                        newPassword
+                    });
+                    
+                    this.showToast('Password reset successful', 'success');
+                    this.closeModal('forgot');
+                    setTimeout(() => this.openModal('login'), 500);
+                } catch (error) {
+                    this.showToast(error.message || 'Invalid or expired code', 'error');
+                }
+            },
+
+            logout() {
+                localStorage.removeItem('token');
+                this.state.currentUser = null;
+                if (socket) {
+                    socket.disconnect();
+                    this.setupWebSocket();
+                }
+                this.updateAuthUI();
+                this.navigate('home');
+                this.showToast('Logged out successfully', 'success');
+            },
+
+            async checkAuthState() {
+                const token = localStorage.getItem('token');
+                if (token) {
+                    try {
+                        await this.loadUserProfile();
+                    } catch (error) {
+                        localStorage.removeItem('token');
+                    }
+                }
+            },
+
+            updateAuthUI() {
+                const isLoggedIn = !!this.state.currentUser;
+                const loginNav = document.getElementById('loginNav');
+                const mobileLoginNav = document.getElementById('mobileLoginNav');
+                const dashboardBtn = document.getElementById('dashboardBtn');
+                const mobileDashboardNav = document.getElementById('mobileDashboardNav');
+                
+                if (isLoggedIn) {
+                    loginNav.textContent = 'Logout';
+                    loginNav.onclick = () => this.logout();
+                    mobileLoginNav.textContent = 'Logout';
+                    mobileLoginNav.onclick = () => { this.logout(); this.toggleMobileNav(); };
+                    dashboardBtn.classList.remove('hidden');
+                    mobileDashboardNav.classList.remove('hidden');
+                } else {
+                    loginNav.textContent = 'Login';
+                    loginNav.onclick = () => this.openModal('login');
+                    mobileLoginNav.textContent = 'Login';
+                    mobileDashboardNav.classList.add('hidden');
+                    dashboardBtn.classList.add('hidden');
+                }
+            },
+
+            // Dashboard Management
+            async renderDashboard() {
+                const content = document.getElementById('dashboardContent');
+                content.innerHTML = '<div style="text-align: center; padding: 2rem;"><div class="spinner"></div></div>';
+                
+                let html = '';
+                switch(this.state.dashboardTab) {
+                    case 'overview':
+                        html = await this.renderOverviewTab();
+                        break;
+                    case 'products':
+                        html = await this.renderProductsTab();
+                        break;
+                    case 'profile':
+                        html = this.renderProfileTab();
+                        break;
+                    default:
+                        html = `<div class="text-center" style="padding: 3rem;"><h3>Coming Soon</h3><p>This feature is under development</p></div>`;
+                }
+                content.innerHTML = html;
+            },
+
+            async renderOverviewTab() {
+                try {
+                    const stats = await api.get('/users/dashboard/stats');
+                    return `
+                        <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem;">Overview</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-label">Total Products</div>
+                                <div class="stat-value">${stats.totalProducts}</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Active Listings</div>
+                                <div class="stat-value">${stats.totalProducts}</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Total Views</div>
+                                <div class="stat-value">${stats.totalViews}</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Reports</div>
+                                <div class="stat-value">${stats.reports}</div>
+                            </div>
+                        </div>
+                        <div class="profile-card">
+                            <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 1rem;">Recent Activity</h3>
+                            <p style="color: var(--gray-500);">No recent activity to show</p>
+                        </div>
+                    `;
+                } catch (error) {
+                    return `
+                        <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem;">Overview</h2>
+                        <div class="profile-card">
+                            <p style="color: var(--gray-500);">Failed to load dashboard stats</p>
+                        </div>
+                    `;
+                }
+            },
+
+            async renderProductsTab() {
+                try {
+                    const response = await api.get('/products/user/my-products');
+                    const userProducts = response.products || [];
+                    
+                    return `
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h2 style="font-size: 1.5rem; font-weight: 700;">My Products</h2>
+                            <button class="btn btn-primary btn-sm" onclick="app.openModal('sell')">+ Add New</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Price</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${userProducts.length === 0 ? `
+                                        <tr>
+                                            <td colspan="4" style="text-align: center; padding: 2rem; color: var(--gray-500);">
+                                                No products yet. <button class="btn btn-primary btn-sm" onclick="app.openModal('sell')" style="margin-left: 0.5rem;">Add your first product</button>
+                                            </td>
+                                        </tr>
+                                    ` : userProducts.map(p => `
+                                        <tr>
+                                            <td>
+                                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                                    <img src="${p.images && p.images.length > 0 ? p.images[0] : 'https://via.placeholder.com/300'}" class="table-product-img" alt="">
+                                                    <span style="font-weight: 600;">${p.title}</span>
+                                                </div>
+                                            </td>
+                                            <td>${p.currency} ${p.price}</td>
+                                            <td><span style="color: var(--success); font-weight: 600;">● Active</span></td>
+                                            <td>
+                                                <div class="table-actions">
+                                                    <button class="btn-table" style="background: var(--primary); color: white;" onclick="app.editProduct(${p.id})">Edit</button>
+                                                    <button class="btn-table" style="background: var(--danger); color: white;" onclick="app.deleteProduct(${p.id})">Delete</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                } catch (error) {
+                    return `
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h2 style="font-size: 1.5rem; font-weight: 700;">My Products</h2>
+                            <button class="btn btn-primary btn-sm" onclick="app.openModal('sell')">+ Add New</button>
+                        </div>
+                        <div class="profile-card">
+                            <p style="color: var(--gray-500);">Failed to load products</p>
+                        </div>
+                    `;
+                }
+            },
+
+            renderProfileTab() {
+                const user = this.state.currentUser || {};
+                const isSuspended = user.suspended || false;
+                const appealUntil = user.appealUntil ? new Date(user.appealUntil) : null;
+                const canAppeal = !appealUntil || appealUntil > new Date();
+                
+                return `
+                    <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem;">Profile Settings</h2>
+                    ${isSuspended ? `
+                        <div class="profile-card" style="background: #fee2e2; border-left: 4px solid #ef4444; margin-bottom: 1.5rem;">
+                            <h3 style="color: #991b1b; margin-top: 0;">⚠️ Account Suspended</h3>
+                            <p style="color: #991b1b;"><strong>Reason:</strong> ${user.suspensionReason || 'No reason provided'}</p>
+                            ${canAppeal ? `
+                                <p style="color: #991b1b;">You can submit an appeal until: <strong>${appealUntil ? appealUntil.toLocaleString() : 'N/A'}</strong></p>
+                                <button class="btn btn-primary" onclick="app.openAppealModal()" style="background: #ef4444; margin-top: 1rem;">Submit Appeal</button>
+                            ` : '<p style="color: #991b1b;">Appeal deadline has passed. Please contact support.</p>'}
+                        </div>
+                    ` : ''}
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar-large">
+                                <span>${user.fullName ? user.fullName.split(' ').map(n => n[0]).join('') : 'JD'}</span>
+                                ${user.verified ? '<div class="profile-avatar-badge">✓</div>' : ''}
+                            </div>
+                            <div class="profile-info">
+                                <h3>${user.fullName || 'John Doe'}</h3>
+                                <p>${user.email || 'john@example.com'}</p>
+                                <div class="verification-badges">
+                                    ${user.verified ? '<span class="verify-badge">✓ Verified Seller</span>' : '<span class="verify-badge pending">⏳ Verification Pending</span>'}
+                                    ${user.boostActive ? '<span class="premium-badge">⚡ Boost Active</span>' : ''}
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-full" onclick="app.openEditProfile()" ${isSuspended ? 'disabled' : ''}>Edit Profile</button>
+                    </div>
+                    
+                    <div class="profile-card">
+                        <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 1rem;">Contact Information</h3>
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                            <div style="display: flex; justify-content: space-between; padding: 0.75rem; background: var(--gray-50); border-radius: var(--radius);">
+                                <span style="color: var(--gray-600);">WhatsApp</span>
+                                <a href="https://wa.me/${user.whatsapp || '254718397891'}" style="color: var(--primary); font-weight: 600;" target="_blank">
+                                    ${user.whatsapp || '+254718397891'}
+                                </a>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 0.75rem; background: var(--gray-50); border-radius: var(--radius);">
+                                <span style="color: var(--gray-600);">Email</span>
+                                <a href="mailto:${user.email || 'collinsrono359@gmail.com'}" style="color: var(--primary); font-weight: 600;">
+                                    ${user.email || 'collinsrono359@gmail.com'}
+                                </a>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 0.75rem; background: var(--gray-50); border-radius: var(--radius);">
+                                <span style="color: var(--gray-600);">Website</span>
+                                <span style="color: var(--gray-400);">
+                                    ${user.website || 'Not set'} 
+                                    ${!user.website ? '<span class="premium-badge" style="margin-left: 0.5rem;">Premium</span>' : ''}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            switchDashboardTab(tab) {
+                this.state.dashboardTab = tab;
+                document.querySelectorAll('.dashboard-nav-item').forEach(item => {
+                    item.classList.remove('active');
+                    if (item.textContent.toLowerCase().includes(tab)) {
+                        item.classList.add('active');
+                    }
+                });
+                this.renderDashboard();
+            },
+
+            // Product Management
+            handleImagePreview(input) {
+                if (input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        document.getElementById('imagePreview').src = e.target.result;
+                        document.getElementById('imageUpload').classList.add('has-image');
+                    };
+                    reader.readAsDataURL(input.files[0]);
+                }
+            },
+
+            async handleProductSubmit(e) {
+                e.preventDefault();
+                
+                // Check if user is suspended
+                if (this.state.currentUser?.suspended) {
+                    this.showToast('Your account is suspended. You cannot create products.', 'error');
+                    this.openAppealModal();
+                    return;
+                }
+                
+                const formData = new FormData(e.target);
+                const isEdit = formData.get('productId');
+                const imageInput = document.getElementById('productImage');
+                
+                try {
+                    const productFormData = new FormData();
+                    productFormData.append('title', formData.get('title'));
+                    productFormData.append('price', formData.get('price'));
+                    productFormData.append('currency', formData.get('currency'));
+                    productFormData.append('category', formData.get('category'));
+                    productFormData.append('condition', formData.get('condition'));
+                    productFormData.append('description', formData.get('description') || '');
+                    productFormData.append('boost', formData.has('boost'));
+
+                    if (imageInput.files && imageInput.files.length > 0) {
+                        Array.from(imageInput.files).forEach(file => {
+                            productFormData.append('images', file);
+                        });
+                    }
+
+                    if (isEdit) {
+                        // Use PUT for update
+                        const token = localStorage.getItem('token');
+                        const response = await fetch(`${API_BASE_URL}/products/${isEdit}`, {
+                            method: 'PUT',
+                            headers: {
+                                'Authorization': `Bearer ${token}`
+                            },
+                            body: productFormData
+                        });
+                        const data = await response.json();
+                        if (!response.ok) throw new Error(data.error || 'Update failed');
+                        this.showToast('Product updated successfully', 'success');
+                    } else {
+                        await api.upload('/products', productFormData);
+                        this.showToast('Product added successfully', 'success');
+                    }
+                    
+                    this.closeModal('sell');
+                    e.target.reset();
+                    document.getElementById('imageUpload').classList.remove('has-image');
+                    this.resetProductForm();
+                    
+                    // Refresh products
+                    await this.loadProducts();
+                    
+                    // Refresh if on dashboard
+                    if (this.state.dashboardTab === 'products') {
+                        this.renderDashboard();
+                    }
+                } catch (error) {
+                    if (error.message && error.message.includes('suspended')) {
+                        this.state.currentUser = {
+                            ...this.state.currentUser,
+                            suspended: true
+                        };
+                        this.openAppealModal();
+                    }
+                    this.showToast(error.message || 'Failed to save product', 'error');
+                }
+            },
+
+            async editProduct(id) {
+                try {
+                    const product = await api.get(`/products/${id}`);
+                    this.state.editingProduct = product;
+                    
+                    document.getElementById('productId').value = product.id;
+                    document.querySelector('[name="title"]').value = product.title;
+                    document.querySelector('[name="price"]').value = product.price;
+                    document.querySelector('[name="currency"]').value = product.currency;
+                    document.querySelector('[name="category"]').value = product.category;
+                    document.querySelector('[name="condition"]').value = product.condition || 'new';
+                    document.querySelector('[name="description"]').value = product.description || '';
+                    
+                    if (product.images && product.images.length > 0) {
+                        document.getElementById('imagePreview').src = product.images[0];
+                        document.getElementById('imageUpload').classList.add('has-image');
+                    }
+                    
+                    document.getElementById('sellModalTitle').textContent = 'Edit Product';
+                    document.getElementById('submitProductBtn').textContent = 'Update Product';
+                    
+                    this.openModal('sell');
+                } catch (error) {
+                    this.showToast(error.message || 'Failed to load product', 'error');
+                }
+            },
+
+            async deleteProduct(id) {
+                if (confirm('Are you sure you want to delete this product?')) {
+                    try {
+                        await api.delete(`/products/${id}`);
+                        this.showToast('Product deleted', 'success');
+                        await this.loadProducts();
+                        this.renderDashboard();
+                    } catch (error) {
+                        this.showToast(error.message || 'Failed to delete product', 'error');
+                    }
+                }
+            },
+
+            resetProductForm() {
+                document.getElementById('productForm').reset();
+                document.getElementById('productId').value = '';
+                document.getElementById('imageUpload').classList.remove('has-image');
+                document.getElementById('sellModalTitle').textContent = 'Add New Product';
+                document.getElementById('submitProductBtn').textContent = 'Add Product';
+                this.state.editingProduct = null;
+            },
+
+            // Profile Management
+            openEditProfile() {
+                const user = this.state.currentUser || {};
+                document.getElementById('editFullName').value = user.fullName || '';
+                document.getElementById('editCountry').value = user.country || '';
+                document.getElementById('editCity').value = user.city || '';
+                document.getElementById('editLocation').value = user.location || '';
+                document.getElementById('editWhatsapp').value = user.whatsapp || '';
+                document.getElementById('editEmail').value = user.email || '';
+                document.getElementById('editWebsite').value = user.website || '';
+                
+                this.openModal('profile');
+            },
+
+            async handleProfileUpdate(e) {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                
+                try {
+                    const response = await api.put('/users/profile', {
+                        fullName: formData.get('fullName'),
+                        country: formData.get('country'),
+                        city: formData.get('city'),
+                        location: formData.get('location'),
+                        whatsapp: formData.get('whatsapp'),
+                        website: formData.get('website')
+                    });
+
+                    this.state.currentUser = response.user;
+                    this.showToast('Profile updated successfully', 'success');
+                    this.closeModal('profile');
+                    this.renderDashboard();
+                } catch (error) {
+                    this.showToast(error.message || 'Failed to update profile', 'error');
+                }
+            },
+
+            async handleProfileImagePreview(input) {
+                if (input.files && input.files[0]) {
+                    try {
+                        const formData = new FormData();
+                        formData.append('avatar', input.files[0]);
+                        
+                        const response = await api.upload('/users/avatar', formData);
+                        this.showToast('Profile photo updated', 'success');
+                        
+                        // Update avatar display if needed
+                        if (response.avatarUrl) {
+                            // Update UI
+                        }
+                    } catch (error) {
+                        this.showToast(error.message || 'Failed to upload avatar', 'error');
+                    }
+                }
+            },
+
+            // Toast Notifications
+            showToast(message, type = 'info') {
+                const container = document.getElementById('toastContainer');
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                
+                const icons = {
+                    success: '✓',
+                    error: '✕',
+                    warning: '⚠',
+                    info: 'ℹ'
+                };
+                
+                toast.innerHTML = `
+                    <span style="font-size: 1.25rem;">${icons[type]}</span>
+                    <span>${message}</span>
+                `;
+                
+                container.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(100%)';
+                    setTimeout(() => toast.remove(), 300);
+                }, 4000);
+            }
+        };
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+    </script>
+</body>
+</html>
